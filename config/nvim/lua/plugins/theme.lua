@@ -46,15 +46,11 @@ return {
           FloatTitle = { fg = "$red" },
           CursorLine = { bg = "$bg_d" },
           Visual = { bg = "$bg_d" },
-          -- IblScope = { fg = '$dark_purple', fmt = 'nocombine' },
-          -- NavbuddyNormalFloat = { fg = '$dark_purple', bg = 'none' },
-          -- MiniJump = { fg = 'white', bg = '$dark_purple' },
-
-          -- SnacksDashboardHeader = { fg = "$green" },
-          -- SnacksDashboardKey = { fg = "$orange" },
-          -- SnacksPickerBorder = { fg = "$green" },
 
           StatusLine = { bg = "$bg1" },
+
+          SnacksPicker = { bg = "$bg0" },
+          SnacksPickerList = { bg = "$bg0" },
 
           BufferLineBufferSelected = { fg = "$fg", bg = "$bg0" },
           BufferLineBufferVisible = { fg = "$fg", bg = "$bg0" },
