@@ -24,6 +24,7 @@ gdal
 gimp
 git
 git-delta
+github-cli
 glow
 gnome-calculator
 gnome-disk-utility
@@ -61,6 +62,7 @@ qbittorrent
 qgis
 qt5-wayland
 qt6-wayland
+resvg
 ripgrep
 rsync
 sd
@@ -77,6 +79,7 @@ vivaldi-ffmpeg-codecs
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
 wl-clipboard
+worktrunk
 yazi
 zed
 zellij

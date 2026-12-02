@@ -2,7 +2,7 @@
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
 if [[ -r "${XDG_CACHE_HOME}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-    source "${XDG_CACHE_HOME}/p10k-instant-prompt-${(%):-%n}.zsh"
+  source "${XDG_CACHE_HOME}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
 typeset -U path
@@ -51,9 +51,9 @@ zmodload zsh/complist # give access to menuselect keymap; should be called befor
 autoload -Uz compinit
 
 if [[ -n ${ZCOMPDUMP}(#qN.mh+24) ]]; then
-    rm $ZCOMPDUMP && compinit -d $ZCOMPDUMP
+  rm $ZCOMPDUMP && compinit -d $ZCOMPDUMP
 else
-    compinit -C -d $ZCOMPDUMP
+  compinit -C -d $ZCOMPDUMP
 fi
 
 _comp_options+=(globdots) # with hidden files
@@ -73,7 +73,7 @@ source ${ZDOTDIR}/lib/aliases.zsh
 fpath=("${ZDOTDIR}/functions" $fpath)
 
 for func in ${ZDOTDIR}/functions/*; do
-    autoload -Uz ${func:t}
+  autoload -Uz ${func:t}
 done
 
 ######################################################################
@@ -86,27 +86,28 @@ source ${ZPLUGINS}/zsh-vi-mode/zsh-vi-mode.zsh
 eval "$(atuin init zsh)"
 eval "$(zoxide init zsh)"
 eval "$(mise activate zsh)"
+eval "$(command wt config shell init zsh)"
 
 autoload -Uz add-zsh-hook
 
 # This will find the most frequently issued command issued exactly in this directory,
 # or if there are no matches it will find the most frequently issued command in any directory.
 _zsh_autosuggest_strategy_atuin_search() {
-    suggestion=$(atuin search --cmd-only --limit 1 --search-mode prefix $1)
+  suggestion=$(atuin search --cmd-only --limit 1 --search-mode prefix $1)
 }
 
 ZSH_AUTOSUGGEST_STRATEGY=atuin_search
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#7f848e"
 
 if command -v fzf &>/dev/null; then
-    if [[ -f /usr/share/fzf/completion.zsh ]]; then
-        source /usr/share/fzf/completion.zsh
-    fi
-    if [[ -f /usr/share/fzf/key-bindings.zsh ]]; then
-        source /usr/share/fzf/key-bindings.zsh
-    fi
+  if [[ -f /usr/share/fzf/completion.zsh ]]; then
+    source /usr/share/fzf/completion.zsh
+  fi
+  if [[ -f /usr/share/fzf/key-bindings.zsh ]]; then
+    source /usr/share/fzf/key-bindings.zsh
+  fi
 
-    export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
+  export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
     --color=fg:#dfebed,fg+:#dfebed,bg:#010909,bg+:#192323
     --color=hl:#3a5fd4,hl+:#008b8b,info:#dfebed,marker:#d86818
     --color=prompt:#226622,spinner:#d86818,pointer:#3a5fd4,header:#dfebed
