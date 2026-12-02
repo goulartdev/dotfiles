@@ -5,12 +5,23 @@
     aws-profile
   fi
 
-  id=$(aws ec2 describe-instances --query "Reservations[*].Instances[*].{PrivateIP:PrivateIpAddress,Name:Tags[?Key=='Name']|[0].Value,Type:InstanceType,Status:State.Name,InstanceId:InstanceId}" --output=table |
-    sed -e '1,3d;$d' |
-    fzf --header-lines 2 --height=40% --layout=reverse --preview-window=hidden --border=none --no-separator --delimiter "|" --info=hidden |
-    awk -F\| '{gsub(/[ \s]+/, "", $2); print $2}')
+  id=$(
+    {
+      printf 'InstanceId\tName\tPrivateIP\tType\tStatus\n'
+      aws ec2 describe-instances \
+        --query "Reservations[].Instances[].[InstanceId, Tags[?Key=='Name']|[0].Value, PrivateIpAddress, InstanceType, State.Name]" \
+        --output text
+    } |
+      column -t -s $'\t' |
+      fzf --header-lines 1 --height=40% --layout=reverse --preview-window=hidden \
+        --border=none --no-separator --info=hidden |
+      awk '{print $1}'
+  ) || true
 
   if [ -n "$id" ]; then
-    aws ssm start-session --document-name AWS-StartInteractiveCommand --parameters command="tmux new-session -A -s ${USER} 2> /dev/null || bash" --target "$id"
+    aws ssm start-session --cli-connect-timeout 0 \
+      --document-name AWS-StartInteractiveCommand \
+      --parameters command="tmux new-session -A -s ${USER} 2> /dev/null || bash" \
+      --target "$id"
   fi
 )
